@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — ChitTun Portfolio</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/admin.css">
+
+
+</head>
+<body>
+
+  <!-- ═══ APP SHELL ═══ -->
+  <div id="app">
+
+    <!-- ── Sidebar ── -->
+    <aside id="sidebar" role="navigation" aria-label="Admin sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-logo">ChitTun</span>
+        <span class="sidebar-badge">Admin</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Dashboard</div>
+        <a href="#" class="sidebar-link" data-panel="overview" id="nav-overview">
+          <i class="fas fa-chart-pie"></i> Overview
+        </a>
+
+        <div class="nav-section-title" style="margin-top:16px">Content</div>
+        <a href="#" class="sidebar-link" data-panel="profile" id="nav-profile">
+          <i class="fas fa-user-circle"></i> Profile
+        </a>
+        <a href="#" class="sidebar-link" data-panel="skills" id="nav-skills">
+          <i class="fas fa-layer-group"></i> Skills
+        </a>
+        <a href="#" class="sidebar-link" data-panel="projects" id="nav-projects">
+          <i class="fas fa-folder-open"></i> Projects
+        </a>
+        <a href="#" class="sidebar-link" data-panel="experience" id="nav-experience">
+          <i class="fas fa-briefcase"></i> Experience
+        </a>
+
+        <div class="nav-section-title" style="margin-top:16px">Communication</div>
+        <a href="#" class="sidebar-link" data-panel="messages" id="nav-messages">
+          <i class="fas fa-inbox"></i> Messages
+          <span class="badge" id="messages-badge" style="display:none">0</span>
+        </a>
+
+        <div class="nav-section-title" style="margin-top:16px">System</div>
+        <a href="#" class="sidebar-link" data-panel="settings" id="nav-settings">
+          <i class="fas fa-cog"></i> Settings
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="sidebar-preview-btn" id="preview-btn">
+          <i class="fas fa-external-link-alt"></i> View Public Site
+        </button>
+        <button class="sidebar-logout" id="logout-btn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── Main Content ── -->
+    <div id="main-content">
+
+      <!-- Topbar -->
+      <header id="topbar" role="banner">
+        <div class="topbar-left">
+          <button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle sidebar">
+            <i class="fas fa-bars"></i>
+          </button>
+          <span id="page-title">Overview</span>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-time" id="topbar-time"></span>
+          <div class="topbar-avatar">CT</div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main id="page-content">
+
+        <!-- ── OVERVIEW PANEL ── -->
+        <section class="panel" id="panel-overview">
+          <div class="panel-header">
+            <div>
+              <h1 class="panel-title">Welcome back 👋</h1>
+              <div class="panel-subtitle">Here's a snapshot of your portfolio.</div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon blue"><i class="fas fa-folder-open"></i></div>
+              <div class="stat-info">
+                <div class="stat-value" id="stat-projects">0</div>
+                <div class="stat-label">Projects</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green"><i class="fas fa-layer-group"></i></div>
+              <div class="stat-info">
+                <div class="stat-value" id="stat-skills">0</div>
+                <div class="stat-label">Skills</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon purple"><i class="fas fa-briefcase"></i></div>
+              <div class="stat-info">
+                <div class="stat-value" id="stat-experience">0</div>
+                <div class="stat-label">Experience</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon orange"><i class="fas fa-inbox"></i></div>
+              <div class="stat-info">
+                <div class="stat-value" id="stat-messages">0</div>
+                <div class="stat-label">Messages</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+            <div class="card">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+                <h2 style="font-size:0.95rem;font-weight:700">Recent Projects</h2>
+                <button class="btn btn-secondary btn-sm" onclick="navigateTo('projects')">View All</button>
+              </div>
+              <div class="data-list" id="recent-projects"></div>
+            </div>
+            <div class="card">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+                <h2 style="font-size:0.95rem;font-weight:700">Recent Messages</h2>
+                <button class="btn btn-secondary btn-sm" onclick="navigateTo('messages')">View All</button>
+              </div>
+              <div class="data-list" id="recent-messages"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── PROFILE PANEL ── -->
+        <section class="panel" id="panel-profile">
+          <div class="panel-header">
+            <div>
+              <h1 class="panel-title">Profile</h1>
+              <div class="panel-subtitle">Edit your personal information.</div>
+            </div>
+            <button class="btn btn-primary" onclick="saveProfile()"><i class="fas fa-save"></i> Save Profile</button>
+          </div>
+
+          <div class="card">
+            <!-- Avatar Preview -->
+            <div style="display:flex;align-items:center;gap:16px;margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--border)">
+              <div class="avatar-preview">
+                <img id="pf-avatar-preview" src="https://api.dicebear.com/7.x/avataaars/svg?seed=ChitTun" alt="Avatar preview">
+              </div>
+              <div>
+                <div style="font-weight:700;margin-bottom:4px">Profile Photo</div>
+                <div style="font-size:0.82rem;color:var(--text-2)">Paste an image URL below to update your avatar.</div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-title">Basic Info</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="pf-name">Full Name</label>
+                  <input class="form-control" id="pf-name" placeholder="ChitTun">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pf-title">Job Title</label>
+                  <input class="form-control" id="pf-title" placeholder="Software Developer">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pf-tagline">Tagline</label>
+                <input class="form-control" id="pf-tagline" placeholder="Building elegant solutions...">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pf-bio">Bio</label>
+                <textarea class="form-control" id="pf-bio" rows="4" placeholder="Tell the world about yourself..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pf-roles">Typewriter Roles <span style="color:var(--text-3);font-weight:400">(one per line)</span></label>
+                <textarea class="form-control" id="pf-roles" rows="4" placeholder="Software Developer&#10;Full Stack Engineer&#10;UI/UX Enthusiast"></textarea>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-title">Contact & Location</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="pf-email">Email</label>
+                  <input class="form-control" id="pf-email" type="email" placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pf-phone">Phone</label>
+                  <input class="form-control" id="pf-phone" placeholder="+95 9 ...">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pf-location">Location</label>
+                <input class="form-control" id="pf-location" placeholder="Yangon, Myanmar">
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-title">Stats</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="pf-experience_years">Years of Experience</label>
+                  <input class="form-control" id="pf-experience_years" placeholder="3+">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pf-projects_count">Projects Count</label>
+                  <input class="form-control" id="pf-projects_count" placeholder="20+">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pf-clients_count">Clients Count</label>
+                  <input class="form-control" id="pf-clients_count" placeholder="15+">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pf-cv_url">CV / Resume URL</label>
+                  <input class="form-control" id="pf-cv_url" placeholder="https://...">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-title">Social Links</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="pf-github"><i class="fab fa-github"></i> GitHub</label>
+                  <input class="form-control" id="pf-github" placeholder="https://github.com/...">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pf-linkedin"><i class="fab fa-linkedin"></i> LinkedIn</label>
+                  <input class="form-control" id="pf-linkedin" placeholder="https://linkedin.com/in/...">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pf-twitter"><i class="fab fa-twitter"></i> Twitter</label>
+                  <input class="form-control" id="pf-twitter" placeholder="https://twitter.com/...">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pf-website"><i class="fas fa-globe"></i> Website</label>
+                  <input class="form-control" id="pf-website" placeholder="https://...">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-title">Avatar</div>
+              <div class="form-group">
+                <label class="form-label" for="pf-avatar">Avatar Image URL</label>
+                <input class="form-control" id="pf-avatar" placeholder="https://...">
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end">
+              <button class="btn btn-primary" onclick="saveProfile()"><i class="fas fa-save"></i> Save All Changes</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── SKILLS PANEL ── -->
+        <section class="panel" id="panel-skills">
+          <div class="panel-header">
+            <div>
+              <h1 class="panel-title">Skills</h1>
+              <div class="panel-subtitle">Manage your technical skills and proficiency levels.</div>
+            </div>
+            <button class="btn btn-primary" onclick="openSkillModal()"><i class="fas fa-plus"></i> Add Skill</button>
+          </div>
+          <div class="data-list" id="skills-list"></div>
+        </section>
+
+        <!-- ── PROJECTS PANEL ── -->
+        <section class="panel" id="panel-projects">
+          <div class="panel-header">
+            <div>
+              <h1 class="panel-title">Projects</h1>
+              <div class="panel-subtitle">Showcase your best work to the world.</div>
+            </div>
+            <button class="btn btn-primary" onclick="openProjectModal()"><i class="fas fa-plus"></i> Add Project</button>
+          </div>
+          <div class="data-list" id="projects-list"></div>
+        </section>
+
+        <!-- ── EXPERIENCE PANEL ── -->
+        <section class="panel" id="panel-experience">
+          <div class="panel-header">
+            <div>
+              <h1 class="panel-title">Experience</h1>
+              <div class="panel-subtitle">Your professional and educational journey.</div>
+            </div>
+            <button class="btn btn-primary" onclick="openExperienceModal()"><i class="fas fa-plus"></i> Add Entry</button>
+          </div>
+          <div class="data-list" id="experience-list"></div>
+        </section>
+
+        <!-- ── MESSAGES PANEL ── -->
+        <section class="panel" id="panel-messages">
+          <div class="panel-header">
+            <div>
+              <h1 class="panel-title">Messages</h1>
+              <div class="panel-subtitle">Messages received from your contact form.</div>
+            </div>
+            <button class="btn btn-danger" onclick="clearMessages()"><i class="fas fa-trash"></i> Clear All</button>
+          </div>
+          <div id="messages-container"></div>
+        </section>
+
+        <!-- ── SETTINGS PANEL ── -->
+        <section class="panel" id="panel-settings">
+          <div class="panel-header">
+            <div>
+              <h1 class="panel-title">Settings</h1>
+              <div class="panel-subtitle">Configure your portfolio and admin access.</div>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:24px;max-width:700px">
+
+            <!-- Site Settings -->
+            <div class="card">
+              <h2 style="font-size:1rem;font-weight:700;margin-bottom:20px">Site Settings</h2>
+              <div class="form-group">
+                <label class="form-label" for="st-site-title">Browser Tab Title</label>
+                <input class="form-control" id="st-site-title" placeholder="ChitTun | Software Developer">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="st-meta-desc">Meta Description</label>
+                <textarea class="form-control" id="st-meta-desc" rows="2" placeholder="SEO description for your portfolio..."></textarea>
+              </div>
+              <div class="form-group">
+                <div class="toggle-wrap">
+                  <label class="toggle">
+                    <input type="checkbox" id="st-maintenance">
+                    <span class="toggle-slider"></span>
+                  </label>
+                  <span class="toggle-label">Maintenance Mode (hides the public site)</span>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="saveSettings()"><i class="fas fa-save"></i> Save Settings</button>
+            </div>
+
+            <!-- Change Password -->
+            <div class="card">
+              <h2 style="font-size:1rem;font-weight:700;margin-bottom:20px">Change Admin Password</h2>
+              <div class="form-group">
+                <label class="form-label" for="st-current-pw">Current Password</label>
+                <input class="form-control" id="st-current-pw" type="password" placeholder="••••••••">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="st-new-pw">New Password</label>
+                <input class="form-control" id="st-new-pw" type="password" placeholder="Min. 6 characters">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="st-confirm-pw">Confirm New Password</label>
+                <input class="form-control" id="st-confirm-pw" type="password" placeholder="Repeat new password">
+              </div>
+              <button class="btn btn-primary" onclick="changePassword()"><i class="fas fa-key"></i> Change Password</button>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="card" style="border-color:rgba(252,129,129,0.2)">
+              <h2 style="font-size:1rem;font-weight:700;margin-bottom:8px;color:var(--red)">⚠ Danger Zone</h2>
+              <p style="font-size:0.85rem;color:var(--text-2);margin-bottom:20px">This will reset all portfolio content to default values. This action cannot be undone.</p>
+              <button class="btn btn-danger" onclick="resetAllData()"><i class="fas fa-refresh"></i> Reset to Defaults</button>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+    </div><!-- /#main-content -->
+  </div><!-- /#app -->
+
+  <!-- ── Modal ── -->
+  <div id="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="modal-title">Edit</span>
+        <button class="modal-close" onclick="closeModal()" aria-label="Close modal"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" id="modal-save-btn"><i class="fas fa-save"></i> Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="/assets/js/data.js?v=9"></script>
+  <script src="/assets/js/admin.js?v=9"></script>
+</body>
+</html>

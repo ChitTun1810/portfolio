@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("MONGODB_URI")
+}
+
+model Profile {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  name             String   @default("ChitTun")
+  title            String   @default("Software Developer")
+  tagline          String   @default("Building elegant solutions to complex problems")
+  bio              String   @default("Passionate software developer with expertise in building scalable web applications.")
+  avatar           String   @default("https://api.dicebear.com/7.x/avataaars/svg?seed=ChitTun&backgroundColor=b6e3f4")
+  location         String   @default("Yangon, Myanmar")
+  email            String   @default("")
+  phone            String   @default("")
+  github           String   @default("")
+  linkedin         String   @default("")
+  twitter          String   @default("")
+  website          String   @default("")
+  roles            String[]
+  experience_years String   @default("3+")
+  projects_count   String   @default("20+")
+  clients_count    String   @default("15+")
+  cv_url           String   @default("#")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Skill {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  category  String
+  level     Int      @default(80)
+  icon      String   @default("fas fa-code")
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Project {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String
+  image       String   @default("")
+  tech        String[]
+  github      String   @default("")
+  live        String   @default("")
+  featured    Boolean  @default(false)
+  category    String   @default("Web App")
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Experience {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  type        String   @default("work")
+  title       String
+  company     String
+  location    String   @default("")
+  period      String
+  description String   @default("")
+  skills      String[]
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Message {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  email     String
+  subject   String   @default("")
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Settings {
+  id                String   @id @default(auto()) @map("_id") @db.ObjectId
+  adminPasswordHash String
+  maintenanceMode   Boolean  @default(false)
+  siteTitle         String   @default("ChitTun | Software Developer")
+  metaDescription   String   @default("Portfolio of ChitTun — Software Developer specializing in full-stack web development.")
+  updatedAt         DateTime @updatedAt
+}
